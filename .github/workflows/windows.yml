@@ -9,7 +9,7 @@ on:
         default: v3.0.1
         required: true
 permissions:
-  contents: read
+  contents: write
 jobs:
   install:
     runs-on: windows-2025
