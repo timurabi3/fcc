@@ -71,7 +71,10 @@ The proxy starts with FCC and listens on `127.0.0.1:18082`. A cloud provider rec
 <details>
 <summary>How we test FCC</summary>
 
-We launched the real Claude Code CLI with a simulated local model on both platforms. The [Mac test](tests/smoke.py) ran from the mounted DMG. The [Windows test](https://github.com/timurabi3/fcc/actions/runs/52139477343) covered installation, first launch, settings, provider key protection, a Claude Code request, restart and uninstall on Windows Server 2025. Windows 11 hardware remains untested.
+We used the official Claude Code CLI and a simulated local model to test routing without a paid account.
+
+- **Mac** · The [Mac test](tests/smoke.py) ran the app and its bundled proxy from the mounted DMG on Apple silicon.
+- **Windows** · We installed the public EXE on Windows 11 Pro in an Arm VM with x64 emulation and on a [Windows Server 2025 x64 runner](https://github.com/timurabi3/fcc/actions/runs/52142441149). We checked shortcuts, the project picker, provider key protection, a Claude Code request, presets, custom prompts, model routing, traces, restart and uninstall.
 
 </details>
 
