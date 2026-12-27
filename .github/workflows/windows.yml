@@ -6,10 +6,10 @@ on:
         description: Expected installer digest
         required: true
       tag:
-        default: v3.0.1
+        default: v3.1.0
         required: true
 permissions:
-  contents: read
+  contents: write
 jobs:
   install:
     runs-on: windows-2025
@@ -27,14 +27,35 @@ jobs:
           gh release download $env:TAG --pattern FCC-Windows-x64-Setup.exe
           if ($LASTEXITCODE -ne 0) { throw 'download failed' }
           if ((Get-FileHash FCC-Windows-x64-Setup.exe).Hash -ne $env:EXPECTED) { throw 'checksum mismatch' }
-      - name: Install, launch, stream a local test message and uninstall
+      - name: Prepare Windows desktop test
+        run: |
+          python -m pip install -q playwright
+          npm install --prefix .\cli --ignore-scripts --no-audit --no-fund @anthropic-ai/claude-code-win32-x64@2.1.358
+          $exe = Get-ChildItem .\cli -Filter claude.exe -Recurse | Select-Object -First 1
+          if (!$exe) { throw 'Official Claude Code binary missing' }
+          & $exe.FullName --version
+          "FCC_OFFICIAL_TEST_CLI=$($exe.FullName)" >> $env:GITHUB_ENV
+          & "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /out:check_cli.exe check_cli.cs
+          if ($LASTEXITCODE -ne 0) { throw 'Probe compilation failed' }
+      - name: Install, exercise the GUI and CLI, and uninstall
         run: |
           $p = Start-Process .\FCC-Windows-x64-Setup.exe -ArgumentList /S -PassThru -Wait
           if ($p.ExitCode -ne 0) { throw 'installation failed' }
           $dir = "$env:LOCALAPPDATA\Programs\FCC Studio"
           if (!(Test-Path "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\FCC Studio.lnk")) { throw 'shortcut missing' }
-          python -u smoke.py $dir
+          $bootstrap = "$dir\MicrosoftEdgeWebview2Setup.exe"
+          if ((Get-AuthenticodeSignature $bootstrap).Status -ne 'Valid') { throw 'Untrusted WebView2 installer' }
+          $wv = Get-ChildItem "${env:ProgramFiles(x86)}\Microsoft\EdgeWebView\Application" -Filter msedgewebview2.exe -Recurse -ErrorAction SilentlyContinue
+          if (!$wv) { Start-Process $bootstrap -ArgumentList '/silent /install' -Wait }
+          python -u windows_ui.py $dir
           if ($LASTEXITCODE -ne 0) { throw 'smoke test failed' }
           Start-Process "$dir\Uninstall.exe" -ArgumentList /S -Wait
           Start-Sleep 4
           if (Test-Path "$dir\desktop.py") { throw 'uninstall failed' }
+      - name: Keep test screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-ui
+          path: screenshots/*.png
+          retention-days: 7
