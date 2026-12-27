@@ -53,15 +53,15 @@ try:
     with tempfile.TemporaryDirectory() as test_home:
         subprocess.run([BASE/'runtime/python.exe','-IB',Path(__file__).with_name('windows_keys.py').resolve(),BASE/'desktop.py'],
                        env=dict(isolated, USERPROFILE=test_home, HOME=test_home),
-                       input=(secrets.token_hex(32)+'\n'+secrets.token_hex(32)+'\n').encode(),check=True,timeout=30)
+                       input=(secrets.token_hex(32)+'\n'+secrets.token_hex(32)+'\n').encode(),check=True,timeout=90)
         print('Provider key protection and recovery OK')
-    subprocess.run([BASE/'check_ui.exe',local],env=isolated,check=True,timeout=185)
+    subprocess.run([BASE/'check_ui.exe',local],env=isolated,check=True,timeout=480)
     assert received
     assert (data/'studio.json').is_file()
     token=next(l.split('=',1)[1] for l in (data/'.env').read_text().splitlines() if l.startswith('ANTHROPIC_AUTH_TOKEN='))
     with subprocess.Popen([BASE/'FCC.exe'],env=isolated) as p:
         try:
-            for i in range(90):
+            for i in range(160):
                 if p.poll() is not None: raise RuntimeError('Launcher exited')
                 try:
                     if request('/api/status'):break

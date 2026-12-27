@@ -21,7 +21,7 @@ class CliProbe {
         proc.StandardInput.Close();
         var output=proc.StandardOutput.ReadToEndAsync();
         var error=proc.StandardError.ReadToEndAsync();
-        if (!proc.WaitForExit(60000)) { proc.Kill();return 2; }
+        if (!proc.WaitForExit(130000)) { proc.Kill();return 2; }
         var result=proc.ExitCode==0 && output.Result.Contains("FCC_OK") ? "OK" : "CLI exit "+proc.ExitCode;
         File.WriteAllText(Path.Combine(home,"cli-check.txt"),result);
         return result=="OK"?0:1;

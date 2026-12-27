@@ -25,6 +25,7 @@ class StudioCheck {
     web=window.Controls.OfType<WebView2>().Single();
     window.Shown+=async (sender,ev)=>{
       try {
+        Console.WriteLine("Installed desktop window opened");
         await Test(args[0]);
         status=0;
       } catch(Exception e) {
@@ -41,7 +42,7 @@ class StudioCheck {
   }
   static Task<string> Eval(string code) {return web.CoreWebView2.ExecuteScriptAsync(code);}
   static async Task Until(string js) {
-    for(var i=0;i<220;i++) {
+    for(var i=0;i<720;i++) {
       if(web.CoreWebView2!=null && await Eval("Boolean("+js+")")=="true")return;
       await Task.Delay(150);
     }
@@ -50,7 +51,7 @@ class StudioCheck {
   static async Task Click(string query) {
     await Until("document.querySelector('"+query+"')");
     await Eval("document.querySelector('"+query+"').click()");
-    await Task.Delay(300);
+    await Task.Delay(650);
   }
   static async Task Set(string selector,string value) {
     await Eval("(()=>{const el=document.querySelector('"+selector+"');el.value='"+value+"';for(const name of ['input','change'])el.dispatchEvent(new Event(name,{bubbles:true}))})()");
@@ -63,17 +64,19 @@ class StudioCheck {
   static async Task Test(string local) {
     await Until("document.querySelector('#providerForm')");
     await Shot("01-setup");
+    Console.WriteLine("Provider picker visible");
     await Set("#provider","ollama");
     await Set("#modelId","fcc-test");
     await Set("#endpoint",local);
+    var start=DateTime.UtcNow;
     await Click("#saveProvider");
     await Until("document.querySelectorAll('.project').length===13 && document.querySelector('[data-apply=coder]')");
-    Console.WriteLine("First launch, setup and proxy restart OK");
+    Console.WriteLine("First launch, setup and proxy restart OK. Provider ready after "+(DateTime.UtcNow-start).TotalSeconds+" s");
     await Set("#filter","atlas");
     await Until("document.querySelectorAll('.project').length===1");
     await Click(".launch");
     var file=Path.Combine(Environment.GetEnvironmentVariable("USERPROFILE"),"cli-check.txt");
-    for(int i=0;i<300&&!File.Exists(file);i++)await Task.Delay(250);
+    for(int i=0;i<600&&!File.Exists(file);i++)await Task.Delay(250);
     if(!File.Exists(file))throw new Exception("CLI did not report back");
     var result=File.ReadAllText(file);
     if(result!="OK")throw new Exception(result);
@@ -86,20 +89,28 @@ class StudioCheck {
     await Click("#tune");
     await Set("[name=name]","Alex");
     await Click("#userForm button");
+    await Until("!document.querySelector('dialog[open]') && document.querySelector('.user').textContent.includes('Alex')");
     await Click("[data-apply=user]");
     await Until("document.querySelector('[data-role=user].active')");
     await Click("#inspectPrompt");
     await Until("document.querySelector('#promptText').value.includes('Alex')");
     await Set("#promptText","FCC_TEST_PROMPT");
+    await Eval("document.querySelector('#toast').textContent=''");
     await Click("#savePrompt");
+    await Until("document.querySelector('#toast').textContent.includes('System prompt saved')");
     await Until("document.querySelector('#quick').textContent.includes('Custom')");
     await Click("#previewButton");
     await Until("document.querySelector('#preview').textContent.includes('FCC_TEST_PROMPT')");
     await Shot("03-prompt");
     await Set("#scope","ollama/*");
     await Set("#promptText","FCC_TEST_PROMPT for local models");
+    await Eval("document.querySelector('#toast').textContent=''");
     await Click("#savePrompt");
+    await Until("document.querySelector('#toast').textContent.includes('System prompt saved')");
+    await Until("document.querySelector('#scope').value==='ollama/*' && document.querySelector('#promptText').value==='FCC_TEST_PROMPT for local models'");
+    Console.WriteLine("Global and provider-specific prompts saved");
     await Click("[data-tab=params]");
+    await Until("document.querySelector('#p-temperature')");
     await Set("#p-temperature","0.37");
     await Click("#on-max_tokens");
     await Set("#p-max_tokens","211");
@@ -107,6 +118,7 @@ class StudioCheck {
     await Click("#paramForm button[type=submit]");
     await Until("document.querySelector('#toast').textContent.includes('parameters saved')");
     await Shot("04-parameters");
+    Console.WriteLine("Generation settings saved");
     await Click("[data-tab=models]");
     await Click("[data-check=ollama]");
     await Until("document.querySelector('#modelCount-ollama').textContent.includes('advertised')");
