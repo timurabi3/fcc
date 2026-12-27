@@ -1,32 +1,84 @@
-# FCC Studio
+<p align="center">
+  <img src="media/header.svg" width="100%" alt="FCC Studio — your models, prompts and projects in Claude Code">
+</p>
 
-Choose a project, route Claude Code requests to a model provider, and manage prompts and generation settings from your desktop. FCC runs its bundled proxy on your computer.
+<p align="center">
+  <a href="https://github.com/timurabi3/fcc/releases/latest/download/FCC-macOS-arm64.dmg"><picture><source media="(max-width: 640px)" srcset="media/mobile-mac.svg"><img src="media/download-mac.svg" width="48%" alt="Download for Mac · Apple silicon · macOS 14+ · DMG"></picture></a>&nbsp;
+  <a href="https://github.com/timurabi3/fcc/releases/latest/download/FCC-Windows-x64-Setup.exe"><picture><source media="(max-width: 640px)" srcset="media/mobile-windows.svg"><img src="media/download-windows.svg" width="48%" alt="Download for Windows · Windows 11 x64 · EXE"></picture></a>
+</p>
 
-## Downloads
+<p align="center">
+  <a href="#get-started">Get started</a> · <a href="https://github.com/timurabi3/fcc/releases/latest">Release notes</a> · <a href="https://github.com/timurabi3/fcc/releases/latest/download/SHA256SUMS.txt">Checksums</a>
+</p>
 
-| Platform | Installer |
+Pick a project and press **Launch**. FCC Studio opens a **real Claude Code session** in your terminal, right in that folder. Choose the model, edit the system prompt or switch between six presets from the same window.
+
+FCC includes a local proxy that runs on your own computer. Connect a provider such as DeepSeek, Anthropic, OpenAI or Kimi with your API key, or use a local model through Ollama or LM Studio.
+
+## Meet the Hacker preset
+
+![FCC Studio switching between Hacker and Coder, inspecting the system prompt and opening the parameter controls](media/hacker.gif)
+
+Choose **Presets → Hacker → Activate** before you ship. One click sets the system prompt, reasoning preferences and workspace profile for a security review. Here’s a prompt to try in Claude Code.
+
+> Review my staged changes for exposed secrets and unsafe defaults. Show the file and line, explain the risk, then suggest a fix and a regression test.
+
+Click **Inspect Prompt** to see the instructions. Switch to **Coder** to implement the fix, **Researcher** to check the evidence or **Writer** to draft a release note. **User** follows your personal preferences. **Raw Passthrough** keeps the original client prompt and turns off global parameter overrides.
+
+## Make the system prompt yours
+
+![Editing the system prompt, saving it and previewing the instructions FCC sends](media/prompt.gif)
+
+Add a rule once, then use it across projects. **Append** keeps the existing instructions and adds yours. **Custom** lets you write your own. You can also save a different prompt for each provider or model.
+
+| Open | What you can do |
 | --- | --- |
-| macOS 14+ · Apple silicon | [Download FCC Studio for Mac (.dmg)](https://github.com/timurabi3/fcc/releases/latest/download/FCC-macOS-arm64.dmg) |
-| Windows 11 · x64 | [Download FCC Studio for Windows (.exe)](https://github.com/timurabi3/fcc/releases/latest/download/FCC-Windows-x64-Setup.exe) |
+| **Parameters** | Adjust temperature, reasoning effort and output length. Leave a setting unchecked to keep the client default. |
+| **Models** | Pick a default model or route Opus, Sonnet and Haiku requests to different models. |
+| **Traces** | Turn on request capture to inspect what FCC sent to the provider. Capture starts off. |
 
-[Release notes](https://github.com/timurabi3/fcc/releases/latest) · [SHA-256 checksums](https://github.com/timurabi3/fcc/releases/latest/download/SHA256SUMS.txt)
+<details>
+<summary><strong>See the project picker and model routing</strong></summary>
 
-## First launch
+![FCC Studio project picker with Hacker active](media/studio.png)
 
-1. On Mac, open the disk image and drag FCC to Applications. On Windows, run Setup and open FCC Studio from Start. macOS uses an ad-hoc signature without notarization. Windows Setup is unsigned. Your OS may display a warning or block launch.
-2. Enter a provider/model pair such as `deepseek/deepseek-v4-pro` and your provider key. For local inference, enter `ollama/` followed by a model installed on your running Ollama server.
-3. Choose a project folder. FCC starts [Claude Code](https://code.claude.com/docs/en/setup) in a terminal. The CLI is installed separately. FCC opens its setup page if the executable is missing. Keep FCC open while using the proxy.
+![Choosing a default model and optional per-tier routes](media/models.png)
 
-The installer includes Python, proxy dependencies and the workspace. Model access and local model servers are separate. Requests go to the provider you select. Provider keys are stored in a local plaintext file at `~/.config/fcc-studio/.env` in your user profile. Uninstalling leaves your settings in place.
+The screenshots and recordings show the Windows interface with sample projects and a local test endpoint. The Mac app uses native macOS controls.
 
-## Platform features
+</details>
 
-- **Mac** includes the SwiftUI project picker, role presets, prompt and sampling editors, model routing and workspace.
-- **Windows** includes a folder launcher, provider setup, JSON editors for prompts and generation settings, and links to the local workspace and dashboard.
-- Both use `127.0.0.1:18082`. To switch providers on Mac, save your changes under **Provider** and reopen FCC.
+## Get started
 
-## Verification and credits
+1. **Install FCC Studio.** On [Mac](https://github.com/timurabi3/fcc/releases/latest/download/FCC-macOS-arm64.dmg), open the DMG and drag FCC into Applications. On [Windows](https://github.com/timurabi3/fcc/releases/latest/download/FCC-Windows-x64-Setup.exe), run Setup and open FCC Studio from Start.
+2. **Install [Claude Code](https://code.claude.com/docs/en/setup)** if you don't already have it. On Windows, choose **Setup → Install via WinGet** when available.
+3. **Choose a provider.** On Windows, select the provider and enter the model ID. On Mac, use `provider/model`, for example `ollama/qwen3-coder`. Add your API key for a cloud model. For a local model, start your model server and use the exact name of a model you have installed.
+4. **Open a project.** Pick a folder, select a preset and press **Launch**. Keep FCC open while you work.
 
-The [integration test](smoke.py) uses a temporary profile and a simulated local model to check startup, routing, prompt injection, token counting and streaming. The [Windows installation test](https://github.com/timurabi3/fcc/actions/runs/52125685211) ran on Windows Server 2025.
+The proxy starts with FCC and listens on `127.0.0.1:18082`. A cloud provider receives the requests you route to it and may charge for usage. FCC includes the proxy and its Python runtime. You supply Claude Code and model access.
 
-The proxy includes modifications to [free-claude-code](https://github.com/Alishahryar1/free-claude-code) by Ali Khokhar. Its MIT license is included in each package. FCC Studio is an independent project.
+<details>
+<summary>System requirements, settings and installation warnings</summary>
+
+- **Mac** requires Apple silicon and macOS 14 or later. The app is ad-hoc signed and has not been notarized.
+- **Windows** targets Windows 11 x64. Setup is unsigned. FCC uses Microsoft Edge WebView2 and offers to install it if missing.
+- Both platforms keep settings under `~/.config/fcc-studio` in your user profile. Windows protects newly entered provider keys using your Windows account. The Mac version and older Windows builds store keys in a local plaintext `.env` file. Uninstalling leaves your settings in place.
+- To change your provider on Mac, save your changes under **Provider** and reopen FCC.
+- Your OS may display a warning or block installation. The [release page](https://github.com/timurabi3/fcc/releases/latest) includes SHA-256 checksums for both installers.
+
+</details>
+
+<details>
+<summary>How we test FCC</summary>
+
+We launched the real Claude Code CLI with a simulated local model on both platforms. The [Mac test](tests/smoke.py) ran from the mounted DMG. The [Windows test](https://github.com/timurabi3/fcc/actions/runs/52139477343) covered installation, first launch, settings, provider key protection, a Claude Code request, restart and uninstall on Windows Server 2025. Windows 11 hardware remains untested.
+
+</details>
+
+## Built on free-claude-code
+
+**A huge thank-you to [Ali Khokhar (@Alishahryar1)](https://github.com/Alishahryar1), creator of [free-claude-code](https://github.com/Alishahryar1/free-claude-code).** His proxy made FCC Studio possible. It connects Claude Code to other model providers. FCC Studio builds on that foundation with a desktop launcher, visual controls and packaged installers.
+
+[Visit the original project and give it a star →](https://github.com/Alishahryar1/free-claude-code)
+
+FCC Studio is an independent project. The proxy builds on [this MIT-licensed revision](https://github.com/Alishahryar1/free-claude-code/blob/07b30aae31969dc5fccf93e3df9496696be3d7e5/LICENSE). The original license is included in both downloads.

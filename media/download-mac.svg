@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="118" viewBox="0 0 560 118">
+  <title>Download for Mac • Apple silicon, macOS 14 and later</title>
+  <defs><linearGradient id="bg" x2="1" y2=".45"><stop stop-color="#ffc579"/><stop offset="1" stop-color="#ff994c"/></linearGradient></defs>
+  <rect x="1" y="1" width="558" height="116" rx="20" fill="url(#bg)" stroke="#dd863b" stroke-width="2"/>
+  <g fill="#241a14" font-family="Inter,Segoe UI,Arial,sans-serif">
+    <g transform="translate(36 33)" fill="none" stroke="#241a14" stroke-width="4.3" stroke-linejoin="round" stroke-linecap="round"><rect x="1" y="1" width="56" height="40" rx="5"/><path d="M19 52h20M29 42v10M11 31h36"/></g>
+    <text x="121" y="57" font-size="32" font-weight="700" letter-spacing="-.9">Download for Mac</text>
+    <text x="122" y="87" font-size="19" font-weight="500">macOS 14+ · Apple silicon · DMG</text>
+    <path d="M505 38v31m-13-13 13 13 13-13m-29 25h32" fill="none" stroke="#241a14" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>
