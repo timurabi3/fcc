@@ -27,7 +27,7 @@ cmd=[str(base/'runtime/pythonw.exe'),'-IB',str(base/'desktop.py')] if os.name=='
 p=subprocess.Popen(cmd,env=dict(os.environ,HOME=str(home),USERPROFILE=str(home),CFFIXED_USER_HOME=str(home)))
 print('Started',p.pid,home,flush=True)
 def request(path,obj=None,method='GET'):
-    req=urllib.request.Request('http://127.0.0.1:18082'+path,method=method,headers={'Content-Type':'application/json','x-api-key':token},data=json.dumps(obj).encode() if obj else None)
+    req=urllib.request.Request('http://127.0.0.1:18082'+path,method=method,headers={'Content-Type':'application/json','x-api-key':token,'x-fcc-workspace':'1'},data=json.dumps(obj).encode() if obj else None)
     with urllib.request.urlopen(req,timeout=10) as r:
         return r.read()
 try:
