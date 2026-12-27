@@ -52,9 +52,9 @@ try:
         shim=home/'bin'/'claude'
         shim.write_text('''#!/bin/sh
 set -eu
-test "$PWD" = "$HOME/Project Atlas"
-test "$ANTHROPIC_BASE_URL" = "http://127.0.0.1:18082"
-test -n "$ANTHROPIC_AUTH_TOKEN"
+test "$PWD" -ef "$HOME/Project Atlas" || exit 91
+test "$ANTHROPIC_BASE_URL" = "http://127.0.0.1:18082" || exit 92
+test -n "$ANTHROPIC_AUTH_TOKEN" || exit 93
 exec "$FCC_TEST_CLAUDE" -p --model sonnet --no-session-persistence 'Reply FCC_OK'
 ''')
         shim.chmod(0o700)
@@ -65,7 +65,7 @@ exec "$FCC_TEST_CLAUDE" -p --model sonnet --no-session-persistence 'Reply FCC_OK
                  CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC='1',DISABLE_AUTOUPDATER='1')
         result=subprocess.run([engine/'runtime/bin/python3.14','-IB',engine/'desktop.py','client',project],
                               env=env,stdin=subprocess.DEVNULL,capture_output=True,timeout=90)
-        assert result.returncode==0 and b'FCC_OK' in result.stdout
+        assert result.returncode==0 and b'FCC_OK' in result.stdout, f'Client returned {result.returncode}'
         print('Mac client helper, project, real Claude Code and routed response OK',flush=True)
     time.sleep(2)
     assert p.poll() is None
