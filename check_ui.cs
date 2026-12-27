@@ -29,10 +29,10 @@ class StudioCheck {
         status=0;
       } catch(Exception e) {
         Console.WriteLine(e.Message);
-        if(web.CoreWebView2!=null) {
+      }
+      if(status!=0 && web.CoreWebView2!=null) {
           Console.WriteLine(await Eval("document.title+' | '+document.querySelector('#dialogError')?.textContent+' | '+document.querySelector('#toast')?.textContent"));
           await Shot("failure");
-        }
       }
       window.Close();
     };
