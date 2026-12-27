@@ -43,6 +43,30 @@ try:
     body=dict(model='sonnet',messages=[dict(role='user',content='hello')])
     assert json.loads(request('/v1/messages/count_tokens',body,'POST'))['input_tokens']>0
     assert b'FCC_OK' in request('/v1/messages',dict(body,max_tokens=50,stream=True),'POST')
+    cli=os.environ.get('FCC_TEST_CLAUDE')
+    if cli and sys.platform=='darwin':
+        cli=Path(cli).expanduser().resolve(strict=True)
+        project=home/'Project Atlas'
+        project.mkdir()
+        (home/'bin').mkdir()
+        shim=home/'bin'/'claude'
+        shim.write_text('''#!/bin/sh
+set -eu
+test "$PWD" = "$HOME/Project Atlas"
+test "$ANTHROPIC_BASE_URL" = "http://127.0.0.1:18082"
+test -n "$ANTHROPIC_AUTH_TOKEN"
+exec "$FCC_TEST_CLAUDE" -p --model sonnet --no-session-persistence 'Reply FCC_OK'
+''')
+        shim.chmod(0o700)
+        engine=base/'Contents/Resources/engine'
+        env=dict(PATH=str(home/'bin')+':/usr/bin:/bin:/usr/sbin:/sbin:/opt/homebrew/bin',
+                 HOME=str(home),CFFIXED_USER_HOME=str(home),CLAUDE_CONFIG_DIR=str(home/'.claude'),
+                 FCC_TEST_CLAUDE=str(cli),LANG='en_US.UTF-8',NO_PROXY='localhost,127.0.0.1',
+                 CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC='1',DISABLE_AUTOUPDATER='1')
+        result=subprocess.run([engine/'runtime/bin/python3.14','-IB',engine/'desktop.py','client',project],
+                              env=env,stdin=subprocess.DEVNULL,capture_output=True,timeout=90)
+        assert result.returncode==0 and b'FCC_OK' in result.stdout
+        print('Mac client helper, project, real Claude Code and routed response OK',flush=True)
     time.sleep(2)
     assert p.poll() is None
     print('Stream and launch verified',flush=True)

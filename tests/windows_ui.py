@@ -48,6 +48,13 @@ folder.mkdir(parents=True)
 shutil.copy('check_cli.exe',folder/'claude.exe')
 isolated=dict(os.environ, USERPROFILE=str(home),HOME=str(home),NO_PROXY='127.0.0.1,localhost')
 try:
+    # Exercise the installed key store under a separate disposable profile.
+    # No provider is started and no credential is transmitted.
+    with tempfile.TemporaryDirectory() as test_home:
+        subprocess.run([BASE/'runtime/python.exe','-IB',Path(__file__).with_name('windows_keys.py').resolve(),BASE/'desktop.py'],
+                       env=dict(isolated, USERPROFILE=test_home, HOME=test_home),
+                       input=(secrets.token_hex(32)+'\n'+secrets.token_hex(32)+'\n').encode(),check=True,timeout=30)
+        print('Provider key protection and recovery OK')
     subprocess.run([BASE/'check_ui.exe',local],env=isolated,check=True,timeout=185)
     assert received
     assert (data/'studio.json').is_file()

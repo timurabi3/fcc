@@ -34,7 +34,7 @@ jobs:
           if (!$exe) { throw 'Official Claude Code binary missing' }
           & $exe.FullName --version
           "FCC_OFFICIAL_TEST_CLI=$($exe.FullName)" >> $env:GITHUB_ENV
-          & "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /out:check_cli.exe check_cli.cs
+          & "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /out:check_cli.exe tests/check_cli.cs
           if ($LASTEXITCODE -ne 0) { throw 'Probe compilation failed' }
       - name: Install, exercise the GUI and CLI, and uninstall
         run: |
@@ -46,9 +46,9 @@ jobs:
           if ((Get-AuthenticodeSignature $bootstrap).Status -ne 'Valid') { throw 'Untrusted WebView2 installer' }
           $wv = Get-ChildItem "${env:ProgramFiles(x86)}\Microsoft\EdgeWebView\Application" -Filter msedgewebview2.exe -Recurse -ErrorAction SilentlyContinue
           if (!$wv) { Start-Process $bootstrap -ArgumentList '/silent /install' -Wait }
-          & "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /platform:x64 "/out:$dir\check_ui.exe" "/r:$dir\Microsoft.Web.WebView2.Core.dll" "/r:$dir\Microsoft.Web.WebView2.WinForms.dll" /r:System.Windows.Forms.dll /r:System.Drawing.dll check_ui.cs
+          & "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /platform:x64 "/out:$dir\check_ui.exe" "/r:$dir\Microsoft.Web.WebView2.Core.dll" "/r:$dir\Microsoft.Web.WebView2.WinForms.dll" /r:System.Windows.Forms.dll /r:System.Drawing.dll tests/check_ui.cs
           if ($LASTEXITCODE -ne 0) { throw 'UI test compilation failed' }
-          python -u windows_ui.py $dir
+          python -u tests/windows_ui.py $dir
           if ($LASTEXITCODE -ne 0) { throw 'smoke test failed' }
           Remove-Item "$dir\check_ui.exe"
           Start-Process "$dir\Uninstall.exe" -ArgumentList /S -Wait
