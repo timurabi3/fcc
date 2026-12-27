@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-  <a href="#get-started">Get started</a> · <a href="https://github.com/timurabi3/fcc/releases/latest">Release notes</a> · <a href="https://github.com/timurabi3/fcc/releases/latest/download/SHA256SUMS.txt">Checksums</a>
+  <a href="https://timurabi3.github.io/fcc/"><strong>Website</strong></a> · <a href="#get-started">Get started</a> · <a href="https://github.com/timurabi3/fcc/releases/latest">Release notes</a> · <a href="https://github.com/timurabi3/fcc/releases/latest/download/SHA256SUMS.txt">Checksums</a>
 </p>
 
 Pick a project and press **Launch**. FCC Studio opens a **real Claude Code session** in your terminal, right in that folder. Choose the model, edit the system prompt or switch between six presets from the same window.

@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090a0b">
+  <title>FCC Studio — Claude Code, your way.</title>
+  <meta name="description" content="Run Claude Code with your choice of models, six presets, custom system prompts and a built-in local proxy. Download FCC Studio for Mac and Windows 11.">
+  <link rel="canonical" href="https://timurabi3.github.io/fcc/">
+  <meta property="og:url" content="https://timurabi3.github.io/fcc/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="FCC Studio — Claude Code, your way.">
+  <meta property="og:description" content="Choose your models and customize your system prompt. A desktop launcher with a built-in local proxy for Mac and Windows.">
+  <meta property="og:image" content="https://timurabi3.github.io/fcc/assets/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="FCC Studio for Mac and Windows, with an orange glass terminal icon.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+  <link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/orange-stack.webp" as="image" type="image/webp" fetchpriority="high">
+  <link rel="stylesheet" href="site.css">
+  <script defer src="assets/lib/gif-reader.js"></script>
+  <script defer src="site.js"></script>
+</head>
+<body id="home">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="bar" id="bar">
+    <div class="wrap bar-inner">
+      <a class="brand" href="#home" aria-label="FCC Studio home"><img src="assets/mark.svg" width="36" height="36" alt="">FCC Studio</a>
+      <nav aria-label="Main" id="menu">
+        <a href="#tour">Product tour</a>
+        <a href="#presets">Presets</a>
+        <a href="#setup">Get started</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a class="github" href="https://github.com/timurabi3/fcc" target="_blank" rel="noopener"><img src="assets/icons/github.svg" width="19" height="19" alt="">GitHub<svg class="icon" aria-hidden="true"><use href="assets/icons/ui.svg#external"/></svg></a>
+      <button id="menu-toggle" class="square" type="button" aria-controls="menu" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="headline">
+      <div class="art" aria-hidden="true">
+        <div class="graph"></div>
+        <div class="float">
+          <img src="assets/orange-stack.webp" width="1536" height="1024" alt="" fetchpriority="high">
+          <svg class="signals" viewBox="0 0 1536 1024" fill="none">
+            <path d="M-20 394C175 431 259 436 370 460"/>
+            <path d="M-5 327C194 344 275 458 370 472"/>
+            <path d="M1142 512C1334 615 1478 454 1670 406"/>
+            <path d="M1140 552C1282 537 1372 391 1570 426"/>
+          </svg>
+        </div>
+      </div>
+      <div class="hero-copy">
+        <a class="release" href="https://github.com/timurabi3/fcc/releases/tag/v3.1.0"><span class="dot"></span><span>v3.1.0</span><b></b>What’s new <svg class="icon" aria-hidden="true"><use href="assets/icons/ui.svg#chevron"/></svg></a>
+        <h1 id="headline">Claude Code,<br><em>your way.</em></h1>
+        <p>Launch real Claude Code sessions with your choice of models, custom system prompts, and a built-in local proxy.</p>
+        <div class="downloads">
+        <a class="download apple" href="https://github.com/timurabi3/fcc/releases/latest/download/FCC-macOS-arm64.dmg">
+          <img width="25" height="25" src="assets/icons/apple.svg" alt="">
+          <span><strong>Download for Mac</strong><small>macOS 14+ · Apple silicon</small></span>
+          <svg class="icon" aria-hidden="true"><use href="assets/icons/ui.svg#down"/></svg>
+        </a>
+        <a class="download microsoft" href="https://github.com/timurabi3/fcc/releases/latest/download/FCC-Windows-x64-Setup.exe">
+          <img width="25" height="25" src="assets/icons/microsoft.svg" alt="">
+          <span><strong>Download for Windows</strong><small>Windows 11 · x64</small></span>
+          <svg class="icon" aria-hidden="true"><use href="assets/icons/ui.svg#down"/></svg>
+        </a>
+      </div>
+        <div class="requirements">Requires <a href="https://code.claude.com/docs/en/setup">Claude Code</a><span>·</span><a href="#setup">Setup guide <svg class="icon" aria-hidden="true"><use href="assets/icons/ui.svg#right"/></svg></a></div>
+      </div>
+    </section>
+    <section class="tour wrap" id="tour" aria-label="Product tour">
+      <div class="tour-glow"></div>
+      <div class="stage" id="stage">
+        <div class="tour-top">
+          <div class="lights" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div role="tablist" aria-label="FCC Studio demos" class="switcher" id="demo-tabs">
+            <button type="button" role="tab" data-demo="hacker" id="tab-hacker" aria-controls="demo" aria-selected="true" tabindex="0"><svg class="icon" aria-hidden="true"><use href="assets/icons/ui.svg#stack"/></svg><span>Presets</span></button>
+            <button type="button" role="tab" data-demo="prompt" id="tab-prompt" aria-controls="demo" aria-selected="false" tabindex="-1"><svg class="icon" aria-hidden="true"><use href="assets/icons/ui.svg#prompt"/></svg><span>System prompt</span><span class="short">Prompt</span></button>
+            <button type="button" role="tab" data-demo="parameters" id="tab-parameters" aria-controls="demo" aria-selected="false" tabindex="-1"><svg class="icon" aria-hidden="true"><use href="assets/icons/ui.svg#sliders"/></svg><span>Parameters</span></button>
+            <button type="button" role="tab" data-demo="routing" id="tab-routing" aria-controls="demo" aria-selected="false" tabindex="-1"><svg class="icon" aria-hidden="true"><use href="assets/icons/ui.svg#cpu"/></svg><span>Model routing</span><span class="short">Models</span></button>
+          </div>
+          <div class="tools">
+            <button class="square" type="button" id="play" aria-label="Pause demo" title="Pause demo"><svg class="icon" aria-hidden="true"><use href="assets/icons/ui.svg#pause"/></svg></button>
+            <button class="square" type="button" id="expand" aria-label="Expand demo" title="Expand demo"><svg class="icon" aria-hidden="true"><use href="assets/icons/ui.svg#expand"/></svg></button>
+          </div>
+        </div>
+        <div id="demo" role="tabpanel" aria-labelledby="tab-hacker" aria-describedby="caption" tabindex="0">
+          <div class="viewport">
+            <img id="still" width="1080" height="682" src="assets/demos/studio.png" alt="FCC Studio’s desktop project picker with Hacker active.">
+            <canvas width="1080" height="682" id="movie" aria-hidden="true" hidden></canvas>
+          </div>
+          <input type="range" min="0" max="1000" value="0" id="timeline" aria-label="Demo position">
+        </div>
+        <div class="tour-bottom">
+          <p id="caption" aria-live="polite">Switch presets, inspect the Hacker prompt and see its settings.</p>
+          <span class="recorded">Windows · Demo projects</span>
+          <span class="time" aria-hidden="true"><span id="elapsed">0:00</span> / <span id="duration">0:16</span></span>
+        </div>
+      </div>
+      <noscript><p>Watch the recordings directly. <a href="assets/demos/hacker.gif">Presets</a> · <a href="assets/demos/prompt.gif">System prompt</a> · <a href="assets/demos/parameters.gif">Parameters</a> · <a href="assets/demos/routing.gif">Model routing</a></p></noscript>
+    </section>
+    <div class="providers wrap enter">
+      <p>Connect your favorite cloud and local models</p>
+      <ul>
+        <li class="anthropic"><img class="logotype" src="assets/icons/anthropic-text.svg" alt="Anthropic" loading="lazy"></li>
+        <li class="openai"><img class="logomark" src="assets/icons/openai.svg" alt="" loading="lazy"><img class="logotype" src="assets/icons/openai-text.svg" alt="OpenAI" loading="lazy"></li>
+        <li class="deepseek"><img class="logomark" src="assets/icons/deepseek.svg" alt="" loading="lazy"><img class="logotype" src="assets/icons/deepseek-text.svg" alt="DeepSeek" loading="lazy"></li>
+        <li class="ollama"><img class="logomark" src="assets/icons/ollama.svg" alt="" loading="lazy"><img class="logotype" src="assets/icons/ollama-text.svg" alt="Ollama" loading="lazy"></li>
+        <li class="kimi"><img class="logotype" src="assets/icons/kimi-text.svg" alt="Kimi" loading="lazy"></li>
+        <li class="openrouter"><img class="logomark" src="assets/icons/openrouter.svg" alt="" loading="lazy"><img class="logotype" src="assets/icons/openrouter-text.svg" alt="OpenRouter" loading="lazy"></li>
+      </ul>
+    </div>
+    <section class="roles wrap block enter" id="presets">
+      <div class="roles-copy">
+        <div class="eyebrow"><svg class="icon" aria-hidden="true"><use href="assets/icons/ui.svg#stack"/></svg> Role presets</div>
+        <h2>Six ways to work.</h2>
+        <p class="lead">Change the system prompt and model settings together. Pick a preset to see what you can ask Claude Code.</p>
+        <div class="choices" role="group" aria-label="Select a preset example">
+          <button type="button" data-role="hacker" aria-pressed="true" aria-controls="example"><svg class="icon" aria-hidden="true"><use href="assets/icons/ui.svg#terminal"/></svg>Hacker</button>
+          <button type="button" data-role="coder" aria-pressed="false" aria-controls="example"><svg class="icon" aria-hidden="true"><use href="assets/icons/ui.svg#code"/></svg>Coder</button>
+          <button type="button" data-role="researcher" aria-pressed="false" aria-controls="example"><svg class="icon" aria-hidden="true"><use href="assets/icons/ui.svg#search"/></svg>Researcher</button>
+          <button type="button" data-role="writer" aria-pressed="false" aria-controls="example"><svg class="icon" aria-hidden="true"><use href="assets/icons/ui.svg#write"/></svg>Writer</button>
+          <button type="button" data-role="user" aria-pressed="false" aria-controls="example"><svg class="icon" aria-hidden="true"><use href="assets/icons/ui.svg#user"/></svg>User</button>
+          <button type="button" data-role="raw" aria-pressed="false" aria-controls="example"><svg class="icon" aria-hidden="true"><use href="assets/icons/ui.svg#route"/></svg>Raw Passthrough</button>
+        </div>
+      </div>
+      <div class="terminal" id="example">
+        <div class="term-bar"><svg class="icon" aria-hidden="true"><use href="assets/icons/ui.svg#terminal"/></svg> <span>Prompt example</span><button type="button" class="copy" id="copy" aria-label="Copy example prompt"><svg class="icon" aria-hidden="true"><use href="assets/icons/ui.svg#copy"/></svg> <span>Copy</span></button></div>
+        <div class="term-body" aria-live="polite" aria-atomic="true">
+          <span class="role-index" id="role-index">01 / 06</span>
+          <h3 id="role-name">Hacker</h3>
+          <p id="role-desc">Review your code for security risks before you ship.</p>
+          <div class="line"><span aria-hidden="true">❯</span><code id="sample">Review my staged changes for exposed secrets and unsafe defaults. Show the file and line, explain the risk and suggest a fix with a regression test.</code></div>
+        </div>
+      </div>
+    </section>
+    <section id="setup" class="get-started">
+      <div class="wrap block enter">
+        <div class="eyebrow"><svg class="icon" aria-hidden="true"><use href="assets/icons/ui.svg#terminal"/></svg> Get started</div>
+        <div class="setup-heading">
+          <h2>Start your first session.</h2>
+          <div class="platform" role="group" aria-label="Installation platform">
+            <button type="button" data-os="mac" aria-pressed="true" aria-controls="steps"><img src="assets/icons/apple.svg" alt="">Mac</button>
+            <button type="button" data-os="win" aria-pressed="false" aria-controls="steps"><img src="assets/icons/microsoft.svg" alt="">Windows</button>
+          </div>
+        </div>
+        <ol class="steps" id="steps" aria-live="polite">
+          <li><div class="step"><svg class="icon" aria-hidden="true"><use href="assets/icons/ui.svg#down"/></svg>01</div><h3>Install FCC Studio</h3>
+            <p data-guide="mac">Open the <a href="https://github.com/timurabi3/fcc/releases/latest/download/FCC-macOS-arm64.dmg">Mac DMG</a> and drag FCC into Applications. Install <a href="https://code.claude.com/docs/en/setup">Claude Code</a> if you don’t have it yet.</p>
+            <p data-guide="win" hidden>Run the <a href="https://github.com/timurabi3/fcc/releases/latest/download/FCC-Windows-x64-Setup.exe">Windows installer</a> and open FCC Studio from Start. Choose <strong>Install via WinGet</strong> in Setup if available, or install <a href="https://code.claude.com/docs/en/setup">Claude Code</a> separately.</p>
+          </li>
+          <li><div class="step"><svg class="icon" aria-hidden="true"><use href="assets/icons/ui.svg#cpu"/></svg>02</div><h3>Connect a model</h3>
+            <p data-guide="mac">Enter the provider and model together, like <code>ollama/qwen3-coder</code>. For a cloud provider, add your own API key. For a local model, start its server.</p>
+            <p data-guide="win" hidden>Choose a provider and enter your model ID. Use your API key for a cloud provider, or start a local model server and select its installed model.</p>
+          </li>
+          <li><div class="step"><svg class="icon" aria-hidden="true"><use href="assets/icons/ui.svg#folder"/></svg>03</div><h3>Launch your project</h3>
+            <p>Choose a project folder, select a preset and press <strong>Launch</strong>. Claude Code opens in your terminal. Keep FCC open while you work.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+    <section id="faq" class="faq wrap block enter">
+      <div><div class="eyebrow"><svg class="icon" aria-hidden="true"><use href="assets/icons/ui.svg#prompt"/></svg> FAQ</div><h2>Common questions.</h2></div>
+      <div class="questions">
+        <details><summary>What do I need to run FCC Studio?<svg class="icon" aria-hidden="true"><use href="assets/icons/ui.svg#plus"/></svg></summary><p>Use a Mac with Apple silicon and macOS 14 or later, or a Windows 11 x64 PC. Both downloads include the app, the local proxy and its Python runtime. You’ll also need <a href="https://code.claude.com/docs/en/setup">Claude Code</a> and access to a model. Windows uses Microsoft Edge WebView2. FCC offers to install it if it’s missing.</p></details>
+        <details><summary>Do I need a paid Claude subscription?<svg class="icon" aria-hidden="true"><use href="assets/icons/ui.svg#plus"/></svg></summary><p>You bring your own model access. Choose a provider and use its API key, or connect a local model through Ollama, LM Studio or llama.cpp. A cloud provider may charge for the requests you send. FCC doesn’t include a subscription or API credits.</p></details>
+        <details><summary>Where does my code go?<svg class="icon" aria-hidden="true"><use href="assets/icons/ui.svg#plus"/></svg></summary><p>The proxy runs on your computer at <code>127.0.0.1:18082</code>. If you select a cloud provider, the prompt and any code included in the request go to that provider. If you select a model running locally, the proxy sends that request to your own model server. Request capture in FCC starts off.</p></details>
+        <details><summary>Where are my API keys stored?<svg class="icon" aria-hidden="true"><use href="assets/icons/ui.svg#plus"/></svg></summary><p>FCC keeps settings in <code>~/.config/fcc-studio</code> in your user profile. Windows protects newly entered keys through your Windows account. Mac and older Windows releases store keys in a local plaintext <code>.env</code> file. Re-enter older keys on Windows to move them into protected storage. Uninstalling leaves your settings in place.</p></details>
+        <details><summary>Why does my computer show an installation warning?<svg class="icon" aria-hidden="true"><use href="assets/icons/ui.svg#plus"/></svg></summary><p>The Windows installer is unsigned. The Mac app is ad-hoc signed and hasn’t been notarized by Apple. Your system may warn you or block the installation. Download from the <a href="https://github.com/timurabi3/fcc/releases/latest">official GitHub release</a> and compare your file with its <a href="https://github.com/timurabi3/fcc/releases/latest/download/SHA256SUMS.txt">SHA-256 checksum</a>.</p></details>
+        <details><summary>How do I change the system prompt?<svg class="icon" aria-hidden="true"><use href="assets/icons/ui.svg#plus"/></svg></summary><p>Open <strong>Prompt</strong> in FCC. Choose <strong>Append</strong> to add instructions, or <strong>Custom</strong> to write your own. Select a scope to apply the prompt globally or to one provider or model. Save, then preview the result. <a href="#tour" data-show="prompt">Watch the prompt demo</a>.</p></details>
+      </div>
+    </section>
+    <section class="final enter" id="download" aria-labelledby="download-title">
+      <div class="wrap">
+        <img src="assets/mark.svg" alt="" width="58" height="58">
+        <h2 id="download-title">Download FCC Studio.</h2>
+        <div class="downloads">
+        <a class="download apple" href="https://github.com/timurabi3/fcc/releases/latest/download/FCC-macOS-arm64.dmg">
+          <img width="25" height="25" src="assets/icons/apple.svg" alt="">
+          <span><strong>Download for Mac</strong><small>macOS 14+ · Apple silicon</small></span>
+          <svg class="icon" aria-hidden="true"><use href="assets/icons/ui.svg#down"/></svg>
+        </a>
+        <a class="download microsoft" href="https://github.com/timurabi3/fcc/releases/latest/download/FCC-Windows-x64-Setup.exe">
+          <img width="25" height="25" src="assets/icons/microsoft.svg" alt="">
+          <span><strong>Download for Windows</strong><small>Windows 11 · x64</small></span>
+          <svg class="icon" aria-hidden="true"><use href="assets/icons/ui.svg#down"/></svg>
+        </a>
+      </div>
+        <div class="requirements"><a href="https://github.com/timurabi3/fcc/releases/latest">Release notes <svg class="icon" aria-hidden="true"><use href="assets/icons/ui.svg#external"/></svg></a><span>·</span><a href="https://github.com/timurabi3/fcc/releases/latest/download/SHA256SUMS.txt">SHA-256 checksums <svg class="icon" aria-hidden="true"><use href="assets/icons/ui.svg#external"/></svg></a></div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <a class="brand" href="#home" aria-label="FCC Studio home"><img src="assets/mark.svg" width="36" height="36" alt="">FCC Studio</a>
+    <p>Built on <a href="https://github.com/Alishahryar1/free-claude-code">free-claude-code</a>. Thanks to its creator, <a href="https://github.com/Alishahryar1">Ali Khokhar</a>.</p>
+    <a class="top-link" href="#home">Back to top <svg class="icon" aria-hidden="true"><use href="assets/icons/ui.svg#up"/></svg></a>
+    <small>FCC Studio is an independent project by <a href="https://github.com/timurabi3">Timur Oral</a>. It is not affiliated with Anthropic.</small>
+  </footer>
+</body>
+</html>
