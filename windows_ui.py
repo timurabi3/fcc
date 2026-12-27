@@ -66,11 +66,12 @@ def stop():
 def start():
     global p
     if WIN:
+        os.environ['NO_PROXY']='127.0.0.1,localhost'
         folder=home/'.local'/'bin'
         folder.mkdir(parents=True,exist_ok=True)
         shutil.copy('check_cli.exe',folder/'claude.exe')
         cmd=[str(BASE/'FCC.exe')]
-        p=subprocess.Popen(cmd,env=dict(os.environ,USERPROFILE=str(home),WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS='--remote-debugging-port=19352 --remote-debugging-address=127.0.0.1'))
+        p=subprocess.Popen(cmd,env=dict(os.environ,USERPROFILE=str(home),WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS='--remote-debugging-port=9222'))
     else:
         p=subprocess.Popen([str(BASE/'runtime/bin/python3.14'),'-IB',str(BASE/'desktop.py')],env=dict(os.environ,HOME=str(home)),stdin=subprocess.PIPE)
         p.stdin.write((secret+'\n'+token+'\n').encode());p.stdin.flush()
@@ -200,8 +201,20 @@ def main():
     start()
     with sync_playwright() as pw:
         if WIN:
-            waitfor(lambda: urllib.request.urlopen('http://127.0.0.1:19352/json/version',timeout=1))
-            browser=pw.chromium.connect_over_cdp('http://127.0.0.1:19352',timeout=20000)
+            import http.client
+            def debugging():
+                conn=http.client.HTTPConnection('127.0.0.1',9222,timeout=4)
+                try:
+                    conn.request('GET','/json/version')
+                    return conn.getresponse().status==200
+                finally:conn.close()
+            try:waitfor(debugging,32)
+            except RuntimeError:
+                subprocess.run(['powershell','-NoProfile','-Command', '''Get-Process FCC | Select-Object ProcessName,MainWindowTitle,Responding
+Get-CimInstance Win32_Process -Filter "Name='msedgewebview2.exe'" | Select-Object ProcessId,ParentProcessId,@{n='DebugOption';e={$_.CommandLine -match 'remote-debugging-port=9222'}}
+Get-NetTCPConnection -LocalPort 9222,18082 -ErrorAction SilentlyContinue | Select-Object LocalAddress,LocalPort,State,OwningProcess | Format-Table'''])
+                raise
+            browser=pw.chromium.connect_over_cdp('http://127.0.0.1:9222',timeout=20000)
             ctx=browser.contexts[0]
             page=waitfor(lambda:next((p for p in ctx.pages if p.url.startswith(URL)),None) or (pw.chromium.name and ctx.pages and ctx.pages[0].wait_for_timeout(200)))
         else:
