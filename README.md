@@ -71,10 +71,10 @@ The proxy starts with FCC and listens on `127.0.0.1:18082`. A cloud provider rec
 <details>
 <summary>How we test FCC</summary>
 
-We used the official Claude Code CLI and a simulated local model to test routing without a paid account.
+We test against a simulated provider on the same machine. The Windows checks use the official Claude Code CLI.
 
-- **Mac** · The [Mac test](tests/smoke.py) ran the app and its bundled proxy from the mounted DMG on Apple silicon.
-- **Windows** · We installed the public EXE on Windows 11 Pro in an Arm VM with x64 emulation and on a [Windows Server 2025 x64 runner](https://github.com/timurabi3/fcc/actions/runs/52142441149). We checked shortcuts, the project picker, provider key protection, a Claude Code request, presets, custom prompts, model routing, traces, restart and uninstall.
+- **Mac 3.1.1** · We ran [the smoke test](tests/smoke.py) from the mounted disk image on Apple silicon. We also verified that closing the app during startup releases the proxy port and that saved prompts and generation settings survive a restart.
+- **Windows 3.1.1** · We installed the public download on [Windows Server 2025 x64](https://github.com/timurabi3/fcc/actions/runs/52255682653). The test covers shortcuts, the project picker, key protection, a Claude Code request, presets, prompts, model routing, traces, restart and uninstall. Our earlier Windows 11 Pro test used version 3.1.0 in an Arm VM with x64 emulation.
 
 </details>
 
