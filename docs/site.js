@@ -58,6 +58,9 @@ const timeline = $('#timeline');
 const play = $('#play');
 const expand = $('#expand');
 const tabs = all('[data-demo]');
+const recovery = $('#recording-error');
+const retry = $('#retry-recording');
+const direct = $('#open-recording');
 const ctx = canvas.getContext('2d');
 const cache = new Map();
 let active, clip, pixels, timer, lastTick;
@@ -65,7 +68,9 @@ let frame = -1, position = 0;
 let visible = false, expanded = false, paused = reduced.matches;
 
 async function readClip(name) {
-  const response = await fetch('assets/demos/' + name + '.gif');
+  const response = await fetch('assets/demos/' + name + '.gif', {
+    signal: AbortSignal.timeout?.(15000)
+  });
   if (!response.ok) throw new Error('Recording unavailable');
   const reader = new window.FCCGifReader(new Uint8Array(await response.arrayBuffer()));
   let duration = 0;
@@ -112,6 +117,9 @@ function resume() {
 async function show(name) {
   if (active === name) return;
   active = name;
+  recovery.hidden = true;
+  $('.viewport').inert = false;
+  direct.removeAttribute('href');
   clip = null;
   clearTimeout(timer);
   for (const tab of tabs) {
@@ -145,13 +153,17 @@ async function show(name) {
     active = null;
     $('#still').hidden = false;
     canvas.hidden = play.hidden = timeline.hidden = $('.time').hidden = true;
-    const link = document.createElement('a');
-    link.href = 'assets/demos/' + name + '.gif';
-    link.textContent = 'Open recording';
-    $('#caption').append(' ', link);
+    direct.href = 'assets/demos/' + name + '.gif';
+    $('.viewport').inert = true;
+    recovery.hidden = false;
   }
   $('#demo').removeAttribute('aria-busy');
 }
+retry.onclick = () => {
+  const selected = tabs.find(tab => tab.getAttribute('aria-selected') === 'true');
+  selected.focus({preventScroll: true});
+  show(selected.dataset.demo);
+};
 play.onclick = () => { paused = !paused; resume(); };
 timeline.oninput = () => {
   if (!clip) return;
@@ -212,8 +224,10 @@ document.addEventListener('keydown', event => {
     }
   }
   if (event.key === 'Tab' && expanded) {
-    const first = $('[aria-selected=true]');
-    const last = timeline.hidden ? $('#demo') : timeline;
+    const controls = all('#stage :is(button,input,a[href],[tabindex])')
+      .filter(el => el.tabIndex >= 0 && !el.disabled && el.getClientRects().length);
+    const first = controls[0];
+    const last = controls[controls.length - 1];
     if (event.shiftKey && document.activeElement === first) {
       event.preventDefault(); last.focus();
     } else if (!event.shiftKey && document.activeElement === last) {

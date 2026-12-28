@@ -19,9 +19,9 @@
   <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
   <link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/orange-stack.webp" as="image" type="image/webp" fetchpriority="high">
-  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="site.css?v=f3e310d0bb0e">
   <script defer src="assets/lib/gif-reader.js"></script>
-  <script defer src="site.js"></script>
+  <script defer src="site.js?v=20db2cb82cff"></script>
 </head>
 <body id="home">
   <a class="skip" href="#main">Skip to content</a>
@@ -91,6 +91,13 @@
           <div class="viewport">
             <img id="still" width="1080" height="682" src="assets/demos/studio.png" alt="FCC Studio’s desktop project picker with Hacker active.">
             <canvas width="1080" height="682" id="movie" aria-hidden="true" hidden></canvas>
+          </div>
+          <div class="recording-error" id="recording-error" hidden>
+            <p role="status">This recording couldn’t load.</p>
+            <div>
+              <button type="button" id="retry-recording">Try again</button>
+              <a id="open-recording">Open GIF</a>
+            </div>
           </div>
           <input type="range" min="0" max="1000" value="0" id="timeline" aria-label="Demo position">
         </div>
